@@ -10,7 +10,9 @@ An AI tourism guide chatbot that helps visitors discover attractions, food, acco
 |   Wan Mohamad Iqman Bin Wan Sujairi  |    waniqmnn     |   Back End Developer    |
 
 ## Domain and dataset
-[Domain, number of Q&A pairs, where the data came from]
+The project focuses on **Local Tourism**, specifically Genting Highlands, Pahang, Malaysia. The dataset consists of 30 question-and-answer (Q&A) pairs covering tourist attractions, transportation, accommodation, dining, weather, theme parks and travel recommendations.
+
+The dataset was custom-prepared using tourism information from official sources, including Tourism Malaysia, Resorts World Genting and Genting SkyWorlds. It is stored in CSV format with two main columns: Question and Answer, which serve as the chatbot's knowledge base for providing tourism-related information to visitors.
 
 ## Architecture
 [Dataset -> model/API -> retrieval -> user interface. Add a diagram.]
