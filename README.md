@@ -1,9 +1,12 @@
-# [Chatbot name]
-[One sentence: what the chatbot does, and for whom]
-## Team
+# [Genting Tourism Guide]
+[An AI tourism guide chatbot that helps visitors discover attractions, food, accomodation, and travel tips for you next Genting Highlands trip]
 
-| Name | GitHub username | Role |
-|------|-----------------|------|
+## Team
+|                 Name                 | GitHub username |          Role           |
+|  Muhammad Muhsin Bin Faridul Atras   |    Muhsi125     |       Team Leader       |
+|       Imann Shaizmy Bin Zaedy        |  ImannShaizmy   |    Domain Specialist    |
+|   Muhammad Arief Zariq Bin Zuraidi   |   AriefZariq    |   Front End Developer   |
+|   Wan Mohamad Iqman Bin Wan Sujairi  |    waniqmnn     |   Back End Developer    |
 
 ## Domain and dataset
 [Domain, number of Q&A pairs, where the data came from]
