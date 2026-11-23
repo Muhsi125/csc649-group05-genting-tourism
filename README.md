@@ -3,6 +3,7 @@
 
 ## Team
 |                 Name                 | GitHub username |          Role           |
+|--------------------------------------|-----------------|-------------------------|
 |  Muhammad Muhsin Bin Faridul Atras   |    Muhsi125     |       Team Leader       |
 |       Imann Shaizmy Bin Zaedy        |  ImannShaizmy   |    Domain Specialist    |
 |   Muhammad Arief Zariq Bin Zuraidi   |   AriefZariq    |   Front End Developer   |
