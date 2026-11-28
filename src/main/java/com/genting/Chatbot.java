@@ -655,37 +655,58 @@ topK = Math.min(topK, pairs.size());
         return sb.toString();
     }
 
+    
     private String callGeminiApi(String userPrompt) throws IOException {
-        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + model + ":generateContent";
+    
         URL url = new URL(endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-        conn.setRequestMethod("POST");
-        conn.setConnectTimeout(8000);
-        conn.setReadTimeout(120000);
-        conn.setDoOutput(true);
-        conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
-        conn.setRequestProperty("x-goog-api-key", apiKey);
-
-        String payload = "{"
-                + "\"system_instruction\":{\"parts\":[{\"text\":" + Json.quote(SYSTEM_PROMPT) + "}]},"
-                + "\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":" + Json.quote(userPrompt) + "}]}],"
-                + "\"generationConfig\":{\"temperature\":0.2,\"maxOutputTokens\":220}"
-                + "}";
-
-        byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
-        OutputStream os = null;
+    
         try {
-            os = conn.getOutputStream();
-            os.write(bytes);
-            os.flush();
-        } finally {
-            if (os != null) {
-                try {
-                    os.close();
-                } catch (IOException ignored) {
-                }
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(120000);
+            conn.setDoOutput(true);
+            conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+            conn.setRequestProperty("x-goog-api-key", apiKey);
+    
+            String payload = "{"
+                    + "\"system_instruction\":{\"parts\":[{\"text\":" + Json.quote(SYSTEM_PROMPT) + "}]},"
+                    + "\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":" + Json.quote(userPrompt) + "}]}],"
+                    + "\"generationConfig\":{\"temperature\":0.2,\"maxOutputTokens\":220}"
+                    + "}";
+    
+            byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
+    
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(bytes);
+                os.flush();
             }
+    
+            int status = conn.getResponseCode();
+    
+            InputStream is = (status >= 200 && status < 300)
+                    ? conn.getInputStream()
+                    : conn.getErrorStream();
+    
+            if (is == null) {
+                return null;
+            }
+    
+            String responseBody = readStreamToString(is);
+    
+            if (status < 200 || status >= 300) {
+                return null;
+            }
+    
+            return Json.extractFirstTextField(responseBody);
+    
+        } finally {
+            conn.disconnect();
         }
+    }
+
 
         int status = conn.getResponseCode();
         InputStream is = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
