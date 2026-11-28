@@ -488,9 +488,12 @@ public class Chatbot {
     }
 
     public List<Hit> search(String query, int topK, int skipIndex) {
-        if (query == null || query.trim().isEmpty() || pairs.isEmpty()) {
+        if (query == null || query.trim().isEmpty()
+                || pairs.isEmpty() || topK <= 0) {
             return Collections.emptyList();
         }
+
+topK = Math.min(topK, pairs.size());
 
         List<String> queryUnigrams = preprocessQueryTokens(query);
         if (queryUnigrams.isEmpty()) {
