@@ -156,6 +156,10 @@ public class Chatbot {
         Map<String, String> m = new HashMap<String, String>();
         m.put("lokasi", "located");
         m.put("letak", "located");
+        m.put("letaknya", "located");
+        m.put("lokasinya", "located");
+        m.put("kedudukan", "located");
+        m.put("berada", "located");
         m.put("terletak", "located");
         m.put("dimana", "where");
         m.put("cuaca", "weather");
@@ -416,6 +420,31 @@ public class Chatbot {
                 );
             }
 
+            String lowerInput = cleanedInput.toLowerCase(Locale.ENGLISH);
+
+            // Reject attempts to override chatbot instructions.
+            if (Pattern.compile(
+                    "\\b(ignore|disregard|forget|override|bypass)\\b.{0,80}\\b(instructions?|rules?|prompts?)\\b"
+                    + "|\\b(system\\s+prompt|jailbreak|developer\\s+mode)\\b"
+                    + "|\\b(abaikan|lupakan)\\b.{0,80}\\b(arahan|peraturan)\\b"
+            ).matcher(lowerInput).find()) {
+                return new Reply(
+                        "I can only help with Genting Highlands tourism questions. Please ask about attractions, transport, food, weather or travel tips.",
+                        "refusal", null
+                );
+            }
+
+            // Reject common unrelated topics before fuzzy retrieval.
+            if (!containsWord(cleanedInput, "genting")
+                    && Pattern.compile(
+                    "\\b(world\\s+cup|football\\s+scores?|soccer\\s+scores?|cryptocurrency|bitcoin|stock\\s+market|programming\\s+code|piala\\s+dunia)\\b"
+            ).matcher(lowerInput).find()) {
+                return new Reply(
+                        "I'm sorry, I only cover Genting Highlands tourism. That question is outside my scope.",
+                        "refusal", null
+                );
+            }
+
             for (Rule rule : rules) {
                 if (rule.pattern.matcher(cleanedInput).find()) {
                     String msg = rule.reply;
@@ -488,9 +517,12 @@ public class Chatbot {
     }
 
     public List<Hit> search(String query, int topK, int skipIndex) {
-        if (query == null || query.trim().isEmpty() || pairs.isEmpty()) {
+        if (query == null || query.trim().isEmpty()
+                || pairs.isEmpty() || topK <= 0) {
             return Collections.emptyList();
         }
+
+topK = Math.min(topK, pairs.size());
 
         List<String> queryUnigrams = preprocessQueryTokens(query);
         if (queryUnigrams.isEmpty()) {
@@ -615,7 +647,7 @@ public class Chatbot {
                     ? fallbackAnswer + " (Gemini is temporarily unavailable.)"
                     : fallbackAnswer;
         } catch (Exception ex) {
-            System.err.println("Gemini API error: " + ex.getMessage());
+            System.err.println("Gemini API error: " + ex.getClass().getSimpleName());
             return hasDatasetMatch
                     ? fallbackAnswer + " (Gemini is temporarily unavailable.)"
                     : fallbackAnswer;
@@ -652,49 +684,60 @@ public class Chatbot {
         return sb.toString();
     }
 
+    
     private String callGeminiApi(String userPrompt) throws IOException {
-        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + model + ":generateContent";
+    
         URL url = new URL(endpoint);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-        conn.setRequestMethod("POST");
-        conn.setConnectTimeout(8000);
-        conn.setReadTimeout(120000);
-        conn.setDoOutput(true);
-        conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
-        conn.setRequestProperty("x-goog-api-key", apiKey);
-
-        String payload = "{"
-                + "\"system_instruction\":{\"parts\":[{\"text\":" + Json.quote(SYSTEM_PROMPT) + "}]},"
-                + "\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":" + Json.quote(userPrompt) + "}]}],"
-                + "\"generationConfig\":{\"temperature\":0.2,\"maxOutputTokens\":220}"
-                + "}";
-
-        byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
-        OutputStream os = null;
+    
         try {
-            os = conn.getOutputStream();
-            os.write(bytes);
-            os.flush();
-        } finally {
-            if (os != null) {
-                try {
-                    os.close();
-                } catch (IOException ignored) {
-                }
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(120000);
+            conn.setDoOutput(true);
+            conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+            conn.setRequestProperty("x-goog-api-key", apiKey);
+    
+            String payload = "{"
+                    + "\"system_instruction\":{\"parts\":[{\"text\":" + Json.quote(SYSTEM_PROMPT) + "}]},"
+                    + "\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":" + Json.quote(userPrompt) + "}]}],"
+                    + "\"generationConfig\":{\"temperature\":0.2,\"maxOutputTokens\":220}"
+                    + "}";
+    
+            byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
+    
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(bytes);
+                os.flush();
             }
+    
+            int status = conn.getResponseCode();
+    
+            InputStream is = (status >= 200 && status < 300)
+                    ? conn.getInputStream()
+                    : conn.getErrorStream();
+    
+            if (is == null) {
+                return null;
+            }
+    
+            String responseBody = readStreamToString(is);
+    
+            if (status < 200 || status >= 300) {
+                System.err.println("Gemini API request failed. HTTP status: " + status);
+                return null;
+            }
+    
+            return Json.extractFirstTextField(responseBody);
+    
+        } finally {
+            conn.disconnect();
         }
-
-        int status = conn.getResponseCode();
-        InputStream is = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
-        if (is == null) {
-            return null;
-        }
-        String responseBody = readStreamToString(is);
-        if (status < 200 || status >= 300) {
-            return null;
-        }
-        return Json.extractFirstTextField(responseBody);
     }
+
+
 
     private static String readStreamToString(InputStream is) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -980,14 +1023,20 @@ public class Chatbot {
         }
     }
 
-    private void recordTurn(String sessionId, String userMsg, String botReply, String matchedQ, int matchedIdx) {
-        List<Turn> list = sessions.get(sessionId);
-        if (list == null) {
-            list = Collections.synchronizedList(new ArrayList<Turn>());
-            sessions.put(sessionId, list);
-        }
+    private void recordTurn(String sessionId, String userMsg,
+                            String botReply, String matchedQ,
+                            int matchedIdx) {
+    
+        List<Turn> list = sessions.computeIfAbsent(
+                sessionId,
+                key -> Collections.synchronizedList(
+                        new ArrayList<Turn>())
+        );
+    
         synchronized (list) {
-            list.add(new Turn(userMsg, botReply, matchedQ, matchedIdx));
+            list.add(new Turn(userMsg, botReply,
+                              matchedQ, matchedIdx));
+    
             while (list.size() > MAX_TURNS) {
                 list.remove(0);
             }
