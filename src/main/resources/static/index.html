@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Genting Highlands in Pahang, Malaysia — cool highland weather, theme parks, cable cars, shopping and dining.">
+    <meta name="theme-color" content="#0f3d3e">
+    <title>Genting Tourism — Discover Genting Highlands, Pahang</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d3e'/%3E%3Cpath d='M8 48 L24 22 L36 38 L44 28 L56 48 Z' fill='%23f59e0b'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23f8f5ef'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header" id="top">
+        <nav class="navbar container" aria-label="Primary Navigation">
+            <a href="#home" class="brand">
+                <svg class="brand-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M3 25L12 10L19 19L23 14L29 25H3Z" fill="currentColor" opacity="0.9"/>
+                    <path d="M19 11C21.5 11 23.5 9.8 24.5 8.5C26 8.5 27.5 9.5 27.5 11C27.5 12.4 26.3 13.5 24.8 13.5H18.5C17.2 13.5 16.2 12.6 16.2 11.4C16.2 10.3 17.1 9.5 18.2 9.5C18.4 10.4 18.7 11 19 11Z" fill="#f59e0b"/>
+                </svg>
+                <span>Genting Tourism</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#getting-there">Getting There</a></li>
+                    <li><a href="#plan-your-day">Plan Your Day</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+                <button type="button" class="btn btn-gold nav-cta" onclick="openChat()">Ask the assistant</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home" aria-label="Hero">
+            <div class="hero-media">
+                <img src="/img/hero.jpg" alt="Misty mountain resort view of Genting Highlands in Pahang, Malaysia" class="hero-img" onerror="this.src='/img/hero.svg'; this.onerror=null;">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-content container">
+                <span class="hero-eyebrow">Pahang, Malaysia</span>
+                <h1 class="hero-title">Discover Genting Highlands</h1>
+                <p class="hero-subtitle">Cool mountain air, theme parks, cable cars and shopping — just above the clouds in Pahang, Malaysia</p>
+                <div class="hero-actions">
+                    <a href="#attractions" class="btn btn-primary">Explore attractions</a>
+                    <button type="button" class="btn btn-gold" onclick="openChat()">Ask the assistant</button>
+                </div>
+            </div>
+
+            <a href="#quick-facts" class="scroll-cue" aria-label="Scroll down to highlights">
+                <span>Scroll</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </a>
+        </section>
+
+        <section class="quick-facts-section" id="quick-facts" aria-label="Quick Facts">
+            <div class="container">
+                <div class="quick-facts-grid reveal">
+                    <article class="fact-card">
+                        <div class="fact-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="fact-title">Pahang, Malaysia</h2>
+                            <p class="fact-desc">Located in Pahang, close to Kuala Lumpur and Selangor.</p>
+                        </div>
+                    </article>
+
+                    <article class="fact-card">
+                        <div class="fact-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="fact-title">Cool highland weather</h2>
+                            <p class="fact-desc">Usually cooler than in the lowlands — bring a jacket.</p>
+                        </div>
+                    </article>
+
+                    <article class="fact-card">
+                        <div class="fact-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="2" y1="6" x2="22" y2="3"></line>
+                                <line x1="12" y1="4.5" x2="12" y2="9"></line>
+                                <rect x="6" y="9" width="12" height="10" rx="2"></rect>
+                                <line x1="12" y1="9" x2="12" y2="19"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="fact-title">Cable car ride about 10 minutes</h2>
+                            <p class="fact-desc">Awana SkyWay takes visitors right up to the resort.</p>
+                        </div>
+                    </article>
+
+                    <article class="fact-card">
+                        <div class="fact-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="fact-title">Close to Kuala Lumpur</h2>
+                            <p class="fact-desc">Easy access by car via Karak Expressway, taxi or bus.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="attractions">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Highlights</span>
+                    <h2 class="section-title">Main Attractions in Genting Highlands</h2>
+                    <p class="section-lead">From outdoor and indoor theme parks to scenic cable car rides, temple visits, shopping and dining.</p>
+                </div>
+
+                <div class="attractions-grid">
+                    <article class="attraction-card featured reveal">
+                        <div class="card-media fallback-1">
+                            <img src="/img/skyworlds.jpg" alt="Genting SkyWorlds outdoor theme park rides and themed zones" width="800" height="520" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#127905;</span>
+                            <span class="category-pill">Theme park</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Genting SkyWorlds</h3>
+                            <p>An outdoor theme park featuring different themed areas and rides for visitors seeking open-air excitement.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What is Genting SkyWorlds?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card featured reveal">
+                        <div class="card-media fallback-2">
+                            <img src="/img/awana-skyway.jpg" alt="Awana SkyWay cable car ascending toward the resort" width="800" height="520" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#128673;</span>
+                            <span class="category-pill">Cable car</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Awana SkyWay</h3>
+                            <p>A scenic cable car service that takes visitors up to the resort in about 10 minutes.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What is Awana SkyWay?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card reveal">
+                        <div class="card-media fallback-3">
+                            <img src="/img/skytropolis.jpg" alt="Skytropolis Indoor Theme Park rides" width="600" height="400" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#127904;</span>
+                            <span class="category-pill">Indoor theme park</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Skytropolis Indoor Theme Park</h3>
+                            <p>An indoor theme park with rides for different ages — ideal whatever the weather outside.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What is Skytropolis Indoor Theme Park?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card reveal">
+                        <div class="card-media fallback-4">
+                            <img src="/img/chin-swee-temple.jpg" alt="Chin Swee Caves Temple in Genting Highlands" width="600" height="400" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#127983;</span>
+                            <span class="category-pill">Temple &amp; scenery</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Chin Swee Temple</h3>
+                            <p>Enjoy peaceful temple grounds and mountain scenery without needing to enter a theme park.</p>
+                            <button type="button" class="ask-link" onclick="openChat('Can I visit Genting Highlands without entering a theme park?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card reveal">
+                        <div class="card-media fallback-5">
+                            <img src="/img/skyavenue.jpg" alt="SkyAvenue shopping, food and entertainment" width="600" height="400" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#128717;</span>
+                            <span class="category-pill">Shopping &amp; dining</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>SkyAvenue</h3>
+                            <p>A vibrant place for shopping, food and entertainment with plenty of dining choices for tourists.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What is SkyAvenue?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card reveal">
+                        <div class="card-media fallback-6">
+                            <img src="/img/premium-outlets.jpg" alt="Genting Highlands Premium Outlets near Sky Sentral" width="600" height="400" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#128092;</span>
+                            <span class="category-pill">Outlet shopping</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Genting Highlands Premium Outlets</h3>
+                            <p>Located near Sky Sentral in the Awana area, where visitors can shop for clothes, accessories and more.</p>
+                            <button type="button" class="ask-link" onclick="openChat('Where is Genting Highlands Premium Outlets?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card reveal">
+                        <div class="card-media fallback-1">
+                            <img src="/img/first-world-plaza.jpg" alt="First World Plaza dining and indoor promenade" width="600" height="400" loading="lazy" onerror="this.style.display='none'">
+                            <span class="fallback-motif" aria-hidden="true">&#127836;</span>
+                            <span class="category-pill">Food &amp; dining</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>First World Plaza</h3>
+                            <p>Alongside SkyAvenue, First World Plaza offers many food options for visitors looking for a meal.</p>
+                            <button type="button" class="ask-link" onclick="openChat('Where can tourists eat in Genting Highlands?')">Ask about this &rarr;</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="getting-there">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Travel &amp; Access</span>
+                    <h2 class="section-title">Getting to Genting Highlands</h2>
+                    <p class="section-lead">Located in Pahang, close to Kuala Lumpur and Selangor, with multiple ways to reach the peak.</p>
+                </div>
+
+                <div class="route-banner reveal" aria-hidden="true">
+                    <svg viewBox="0 0 900 90" width="100%" height="90" preserveAspectRatio="none">
+                        <path d="M40 70 Q 260 20, 450 55 T 860 22" fill="none" stroke="#134e4a" stroke-width="3" stroke-dasharray="8 8"/>
+                        <circle cx="40" cy="70" r="7" fill="#0f3d3e"/>
+                        <circle cx="450" cy="55" r="7" fill="#f59e0b"/>
+                        <circle cx="860" cy="22" r="8" fill="#0f3d3e"/>
+                    </svg>
+                    <div class="route-labels">
+                        <span>Kuala Lumpur</span>
+                        <span>Karak Expressway / Sky Sentral</span>
+                        <span>Genting Highlands Resort</span>
+                    </div>
+                </div>
+
+                <div class="travel-grid">
+                    <article class="travel-card reveal">
+                        <div class="travel-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                                <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                                <circle cx="16.5" cy="16.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                        <h3>By car</h3>
+                        <p>You can drive from Kuala Lumpur via the Karak Expressway straight toward the highland area.</p>
+                        <button type="button" class="ask-link" onclick="openChat('Can I drive to Genting Highlands?')">Ask about driving &rarr;</button>
+                    </article>
+
+                    <article class="travel-card reveal">
+                        <div class="travel-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 6v6"></path>
+                                <path d="M15 6v6"></path>
+                                <path d="M2 12h19.6"></path>
+                                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+                                <circle cx="7" cy="18" r="2"></circle>
+                                <path d="M9 18h5"></path>
+                                <circle cx="16" cy="18" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>By bus or taxi</h3>
+                        <p>You can travel from Kuala Lumpur by taxi or take a bus available from selected transport hubs.</p>
+                        <button type="button" class="ask-link" onclick="openChat('Can I take a bus to Genting Highlands?')">Ask about buses &rarr;</button>
+                    </article>
+
+                    <article class="travel-card reveal">
+                        <div class="travel-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="2" y1="6" x2="22" y2="3"></line>
+                                <line x1="12" y1="4.5" x2="12" y2="9"></line>
+                                <rect x="6" y="9" width="12" height="10" rx="2"></rect>
+                            </svg>
+                        </div>
+                        <h3>By cable car</h3>
+                        <p>Board Awana SkyWay for a roughly 10-minute ride up to the resort. Note that Awana SkyWay and Genting SkyWay are different cable car services.</p>
+                        <button type="button" class="ask-link" onclick="openChat('How long does the Awana SkyWay ride take?')">Ask about cable cars &rarr;</button>
+                    </article>
+                </div>
+
+                <div class="parking-callout reveal">
+                    <strong>Parking tip:</strong> Before taking Awana SkyWay, you can park near Sky Sentral at Genting Highlands Premium Outlets in the Awana area.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="plan-your-day">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Itineraries</span>
+                    <h2 class="section-title">Plan Your Day</h2>
+                    <p class="section-lead">Simple ways to structure your highland visit — whether for a classic day trip, a family outing or a rainy afternoon.</p>
+                </div>
+
+                <div class="plan-layout">
+                    <div class="timeline-card reveal">
+                        <h3>One-Day Itinerary</h3>
+                        <ol class="timeline">
+                            <li class="timeline-step">
+                                <span class="step-badge">1</span>
+                                <div>
+                                    <h4>Start with the cable car</h4>
+                                    <p>Ride Awana SkyWay up to the resort and take in the highland views.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-step">
+                                <span class="step-badge">2</span>
+                                <div>
+                                    <h4>Visit a theme park</h4>
+                                    <p>Spend time at Genting SkyWorlds outdoors or Skytropolis Indoor Theme Park.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-step">
+                                <span class="step-badge">3</span>
+                                <div>
+                                    <h4>Have lunch</h4>
+                                    <p>Choose from the many food options at SkyAvenue and First World Plaza.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-step">
+                                <span class="step-badge">4</span>
+                                <div>
+                                    <h4>Explore SkyAvenue</h4>
+                                    <p>Browse shops, enjoy entertainment and wind down before heading back.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="side-plans">
+                        <article class="plan-box reveal">
+                            <span class="plan-pill">Families</span>
+                            <h3>Family-Friendly Day</h3>
+                            <p>Genting Highlands is suitable for families, with theme parks, cable car rides, shopping and dining. Enjoy suitable rides (keep in mind some rides have age or height limits), take regular breaks for meals, and spend time shopping or exploring indoor attractions.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What is a family-friendly itinerary for Genting Highlands?')">Ask about family plans &rarr;</button>
+                        </article>
+
+                        <article class="plan-box rain-box reveal">
+                            <span class="plan-pill">Rainy Weather</span>
+                            <h3>When It Rains</h3>
+                            <p>Highland weather is cool and rain can roll in. When it rains, you can comfortably visit indoor attractions like Skytropolis Indoor Theme Park, shop at SkyAvenue or enjoy a meal indoors.</p>
+                            <button type="button" class="ask-link" onclick="openChat('What can I do in Genting Highlands when it rains?')">Ask about rainy-day ideas &rarr;</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="tips">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Good to Know</span>
+                    <h2 class="section-title">Visitor Tips</h2>
+                    <p class="section-lead">Helpful reminders before you head up to Pahang's highland resort.</p>
+                </div>
+
+                <div class="tips-grid">
+                    <article class="tip-card reveal">
+                        <div class="tip-icon" aria-hidden="true">&#129509;</div>
+                        <h3>Dress for cool weather</h3>
+                        <p>Prepare a jacket, comfortable shoes and an umbrella or raincoat for the cooler mountain climate.</p>
+                    </article>
+
+                    <article class="tip-card reveal">
+                        <div class="tip-icon" aria-hidden="true">&#128197;</div>
+                        <h3>Pick quieter days</h3>
+                        <p>Weekdays are usually less crowded than weekends and public holidays.</p>
+                    </article>
+
+                    <article class="tip-card reveal">
+                        <div class="tip-icon" aria-hidden="true">&#127903;</div>
+                        <h3>Check theme park tickets</h3>
+                        <p>Buying in advance is not strictly necessary, but it is a good idea to check ticket availability and buy through the official website.</p>
+                    </article>
+
+                    <article class="tip-card reveal">
+                        <div class="tip-icon" aria-hidden="true">&#128207;</div>
+                        <h3>Ride age &amp; height rules</h3>
+                        <p>Not all theme park rides are suitable for children — some rides have age or height limits.</p>
+                    </article>
+
+                    <article class="tip-card reveal">
+                        <div class="tip-icon flag-icon" aria-label="Malaysia flag">$</div>
+                        <h3>Malaysian &amp; Pahang rates</h3>
+                        <p>Discounts may be available for Malaysians, and Pahang citizens in particular may qualify for a separate special rate.</p>
+                    </article>
+
+                    <article class="tip-card reveal">
+                        <div class="tip-icon" aria-hidden="true">&#9200;</div>
+                        <h3>First-time visitor advice</h3>
+                        <p>Check opening hours and ticket rules on the Resorts World Genting website, bring a jacket and plan your activities early.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="gallery">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Visuals</span>
+                    <h2 class="section-title">Genting Highlands Gallery</h2>
+                    <p class="section-lead">Click any frame to enlarge and browse the sights of Genting Highlands.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <button type="button" class="gallery-item tall fallback-1 reveal" data-index="0" data-caption="Highland scenery above the clouds in Pahang, Malaysia">
+                        <img src="/img/gallery-1.jpeg" alt="Highland scenery above the clouds in Pahang, Malaysia" width="600" height="800" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#9968;</span>
+                        <span class="gallery-caption">Highland Scenery</span>
+                    </button>
+
+                    <button type="button" class="gallery-item fallback-2 reveal" data-index="1" data-caption="Cool mist and clouds drifting across Genting Highlands">
+                        <img src="/img/gallery-2.jpeg" alt="Cool mist and clouds drifting across Genting Highlands" width="600" height="450" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#9729;</span>
+                        <span class="gallery-caption">Above the Clouds</span>
+                    </button>
+
+                    <button type="button" class="gallery-item fallback-3 reveal" data-index="2" data-caption="Cable car journey up to the highland resort">
+                        <img src="/img/gallery-3.jpeg" alt="Cable car journey up to the highland resort" width="600" height="450" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#128673;</span>
+                        <span class="gallery-caption">Cable Car Ride</span>
+                    </button>
+
+                    <button type="button" class="gallery-item tall fallback-4 reveal" data-index="3" data-caption="Evening resort lights in Genting Highlands">
+                        <img src="/img/gallery-4.jpeg" alt="Evening resort lights in Genting Highlands" width="600" height="800" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#10024;</span>
+                        <span class="gallery-caption">Evening Lights</span>
+                    </button>
+
+                    <button type="button" class="gallery-item fallback-5 reveal" data-index="4" data-caption="Dining and food choices at SkyAvenue and First World Plaza">
+                        <img src="/img/gallery-5.jpeg" alt="Dining and food choices at SkyAvenue and First World Plaza" width="600" height="450" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#127869;</span>
+                        <span class="gallery-caption">Highland Dining</span>
+                    </button>
+
+                    <button type="button" class="gallery-item fallback-6 reveal" data-index="5" data-caption="Family-friendly theme parks, shopping and sightseeing">
+                        <img src="/img/gallery-6.jpeg" alt="Family-friendly theme parks, shopping and sightseeing" width="600" height="450" loading="lazy" onerror="this.style.display='none'">
+                        <span class="fallback-motif" aria-hidden="true">&#127905;</span>
+                        <span class="gallery-caption">Family Fun</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band" aria-label="Trip Assistant Call to Action">
+            <div class="container cta-inner reveal">
+                <div>
+                    <h2>Planning your trip? Ask our assistant anything about Genting Highlands.</h2>
+                    <p>Get quick answers on attractions, transport from Kuala Lumpur, weather tips and itineraries.</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-lg" onclick="openChat()">Open Genting Assistant</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#top" class="brand footer-logo">
+                    <svg class="brand-icon" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M3 25L12 10L19 19L23 14L29 25H3Z" fill="currentColor"/>
+                        <circle cx="24" cy="9" r="3.5" fill="#f59e0b"/>
+                    </svg>
+                    <span>Genting Tourism</span>
+                </a>
+                <p>Your visitor guide to Genting Highlands in Pahang, Malaysia.</p>
+                <p class="footer-official">
+                    Official visitor updates:
+                    <a href="https://www.rwgenting.com" target="_blank" rel="noopener">Resorts World Genting (rwgenting.com)</a>
+                </p>
+            </div>
+
+            <div class="footer-nav">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#getting-there">Getting There</a></li>
+                    <li><a href="#plan-your-day">Plan Your Day</a></li>
+                    <li><a href="#tips">Visitor Tips</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-credits">
+                <h3>Photo credits</h3>
+                <p>Local photography slots (<code>hero.jpg</code>, attraction cards and <code>gallery-1.jpg</code>–<code>gallery-6.jpg</code>) are documented in <code>docs/IMAGE_CREDITS.md</code> with photographer and licence attributions.</p>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>Genting Tourism - CSC649 group project</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery preview">&times;</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImg" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-tooltip" id="chatTooltip" role="status" hidden>
+            Need help planning your trip?
+        </div>
+
+        <section class="chat-panel" id="chatPanel" aria-label="Genting Tourism Assistant" hidden>
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                            <path d="M4 24L12 11L18 19L22 14L28 24H4Z" fill="#ffffff"/>
+                            <circle cx="23" cy="9" r="3" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="chat-title">Genting Tourism Assistant</h2>
+                        <div class="chat-status">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="chat-close" id="chatClose" aria-label="Minimise chat">&minus;</button>
+            </header>
+
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+            <form class="chat-form" id="chatForm" autocomplete="off">
+                <label for="chatInput" class="sr-only">Ask about Genting Highlands</label>
+                <input type="text" id="chatInput" name="message" placeholder="Ask about Genting Highlands..." maxlength="500">
+                <button type="submit" id="chatSend" class="chat-send" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Open Genting Tourism Assistant" aria-expanded="false" aria-controls="chatPanel">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
+
