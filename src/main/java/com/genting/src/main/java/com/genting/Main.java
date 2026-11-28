@@ -61,6 +61,33 @@ public class Main {
             HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
             server.setExecutor(Executors.newFixedThreadPool(8));
 
+            server.createContext("/api/chat", new HttpHandler() {
+                @Override
+                public void handle(HttpExchange exchange) throws IOException {
+                    if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                        sendJson(exchange, 405, "{\"error\":\"Method not allowed\"}");
+                        return;
+                    }
+                    String body = readBody(exchange.getRequestBody());
+                    Map<String, String> params = parseFormBody(body);
+                    String message = params.get("message");
+                    String sessionId = params.get("session_id");
+                    Chatbot.Reply reply = chatbot.chat(message, sessionId);
+                    sendJson(exchange, 200, Json.formatReply(reply));
+                }
+            });
+
+            server.createContext("/api/suggestions", new HttpHandler() {
+                @Override
+                public void handle(HttpExchange exchange) throws IOException {
+                    if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+                        sendJson(exchange, 405, "{\"error\":\"Method not allowed\"}");
+                        return;
+                    }
+                    sendJson(exchange, 200, Json.stringArray(chatbot.getSuggestions()));
+                }
+            });
+
             server.createContext("/api/health", new HttpHandler() {
                 @Override
                 public void handle(HttpExchange exchange) throws IOException {
@@ -185,6 +212,33 @@ public class Main {
             return fileVal.trim();
         }
         return defaultValue;
+    }
+
+    private static Map<String, String> parseFormBody(String body) {
+        Map<String, String> params = new HashMap<String, String>();
+        if (body == null || body.isEmpty()) {
+            return params;
+        }
+        String[] pairs = body.split("&");
+        for (String pair : pairs) {
+            int idx = pair.indexOf('=');
+            try {
+                if (idx >= 0) {
+                    String key = URLDecoder.decode(pair.substring(0, idx), "UTF-8");
+                    String value = URLDecoder.decode(pair.substring(idx + 1), "UTF-8");
+                    params.put(key, value);
+                } else {
+                    params.put(URLDecoder.decode(pair, "UTF-8"), "");
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return params;
+    }
+
+    private static String readBody(InputStream is) throws IOException {
+        byte[] bytes = readAllBytes(is);
+        return new String(bytes, StandardCharsets.UTF_8);
     }
 
     private static byte[] readAllBytes(InputStream is) throws IOException {
