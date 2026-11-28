@@ -618,7 +618,7 @@ topK = Math.min(topK, pairs.size());
                     ? fallbackAnswer + " (Gemini is temporarily unavailable.)"
                     : fallbackAnswer;
         } catch (Exception ex) {
-            System.err.println("Gemini API error: " + ex.getMessage());
+            System.err.println("Gemini API error: " + ex.getClass().getSimpleName());
             return hasDatasetMatch
                     ? fallbackAnswer + " (Gemini is temporarily unavailable.)"
                     : fallbackAnswer;
@@ -697,6 +697,7 @@ topK = Math.min(topK, pairs.size());
             String responseBody = readStreamToString(is);
     
             if (status < 200 || status >= 300) {
+                System.err.println("Gemini API request failed. HTTP status: " + status);
                 return null;
             }
     
