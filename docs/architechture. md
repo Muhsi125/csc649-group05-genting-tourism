@@ -1,1 +1,19 @@
+# Genting Tourism — Architecture
 
+```mermaid
+flowchart TD
+    A[User Message + Session ID] --> B[Privacy Masking & Validation]
+    B --> C{Greeting / Thanks / Bye?}
+    C -- Yes --> D[Social Reply]
+    C -- No --> E{Unsupported Lang / Other Destination?}
+    E -- Yes --> F[Limitation Reply]
+    E -- No --> G{Limitation Router}
+    G -- Match --> H[Limitation Reply + Optional Dataset Tip]
+    G -- No Match --> I[TF-IDF + Coverage Retrieval & Scope Gate 0.4]
+    I -- Below 0.4 --> J[Honest Refusal - No LLM]
+    I -- >= 0.4 --> K{GEMINI_API_KEY Set?}
+    K -- No --> L[Matched Dataset Answer]
+    K -- Yes --> M[Gemini REST API + Fallback]
+    L --> N[Answer + Source Citation]
+    M --> N
+```
