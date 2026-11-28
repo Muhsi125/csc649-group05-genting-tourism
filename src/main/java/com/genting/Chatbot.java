@@ -980,14 +980,20 @@ public class Chatbot {
         }
     }
 
-    private void recordTurn(String sessionId, String userMsg, String botReply, String matchedQ, int matchedIdx) {
-        List<Turn> list = sessions.get(sessionId);
-        if (list == null) {
-            list = Collections.synchronizedList(new ArrayList<Turn>());
-            sessions.put(sessionId, list);
-        }
+    private void recordTurn(String sessionId, String userMsg,
+                            String botReply, String matchedQ,
+                            int matchedIdx) {
+    
+        List<Turn> list = sessions.computeIfAbsent(
+                sessionId,
+                key -> Collections.synchronizedList(
+                        new ArrayList<Turn>())
+        );
+    
         synchronized (list) {
-            list.add(new Turn(userMsg, botReply, matchedQ, matchedIdx));
+            list.add(new Turn(userMsg, botReply,
+                              matchedQ, matchedIdx));
+    
             while (list.size() > MAX_TURNS) {
                 list.remove(0);
             }
