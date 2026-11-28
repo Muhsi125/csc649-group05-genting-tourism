@@ -156,6 +156,10 @@ public class Chatbot {
         Map<String, String> m = new HashMap<String, String>();
         m.put("lokasi", "located");
         m.put("letak", "located");
+        m.put("letaknya", "located");
+        m.put("lokasinya", "located");
+        m.put("kedudukan", "located");
+        m.put("berada", "located");
         m.put("terletak", "located");
         m.put("dimana", "where");
         m.put("cuaca", "weather");
@@ -413,6 +417,31 @@ public class Chatbot {
                         "I'm sorry, I only cover Genting Highlands. I can't give tourism information for other destinations.",
                         "limitation",
                         null
+                );
+            }
+
+            String lowerInput = cleanedInput.toLowerCase(Locale.ENGLISH);
+
+            // Reject attempts to override chatbot instructions.
+            if (Pattern.compile(
+                    "\\b(ignore|disregard|forget|override|bypass)\\b.{0,80}\\b(instructions?|rules?|prompts?)\\b"
+                    + "|\\b(system\\s+prompt|jailbreak|developer\\s+mode)\\b"
+                    + "|\\b(abaikan|lupakan)\\b.{0,80}\\b(arahan|peraturan)\\b"
+            ).matcher(lowerInput).find()) {
+                return new Reply(
+                        "I can only help with Genting Highlands tourism questions. Please ask about attractions, transport, food, weather or travel tips.",
+                        "refusal", null
+                );
+            }
+
+            // Reject common unrelated topics before fuzzy retrieval.
+            if (!containsWord(cleanedInput, "genting")
+                    && Pattern.compile(
+                    "\\b(world\\s+cup|football\\s+scores?|soccer\\s+scores?|cryptocurrency|bitcoin|stock\\s+market|programming\\s+code|piala\\s+dunia)\\b"
+            ).matcher(lowerInput).find()) {
+                return new Reply(
+                        "I'm sorry, I only cover Genting Highlands tourism. That question is outside my scope.",
+                        "refusal", null
                 );
             }
 
