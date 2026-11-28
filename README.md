@@ -18,7 +18,7 @@ The dataset was custom-prepared using tourism information from official sources,
 [Dataset -> model/API -> retrieval -> user interface. Add a diagram.]
 
 ## Model
-[Which model or API, why, and the main parameters]
+The project uses *Google Gemini 3.1 Flash-Lite* through the Gemini API to generate conversational responses. Gemini was selected because it provides natural language understanding and response generation, allowing the chatbot to answer tourism-related questions in a conversational manner. The retrieved dataset information is supplied to Gemini as additional context to help provide answers based on the project's tourism knowledge base. The chatbot can also use general knowledge to elaborate on answers when relevant information is not available in the dataset. The chatbot supports English and Bahasa Melayu and is designed to provide concise, user-friendly responses.
 
 ## How to run
 [Install packages, set up .env, start the app]
