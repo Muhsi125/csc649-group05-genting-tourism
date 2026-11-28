@@ -21,7 +21,32 @@ The dataset was custom-prepared using tourism information from official sources,
 The project uses *Google Gemini 3.1 Flash-Lite* through the Gemini API to generate conversational responses. Gemini was selected because it provides natural language understanding and response generation, allowing the chatbot to answer tourism-related questions in a conversational manner. The retrieved dataset information is supplied to Gemini as additional context to help provide answers based on the project's tourism knowledge base. The chatbot can also use general knowledge to elaborate on answers when relevant information is not available in the dataset. The chatbot supports English and Bahasa Melayu and is designed to provide concise, user-friendly responses.
 
 ## How to run
-[Install packages, set up .env, start the app]
+Requirements
+- Java Development Kit (JDK)
+- Visual Studio Code
+- Internet connection
+- Gemini API key
+
+Setup
+1. Clone or download the project repository.
+2. Open the project folder in Visual Studio Code.
+3. Create a .env file in the project root directory.
+4. Configure the environment variables:
+
+	"GEMINI_API_KEY=XXX"  
+	"GEMINI_MODEL=gemini-3.1-flash-lite"  
+	"DATA_PATH=data/genting-highlands-dataset.csv"   
+	"PORT=8080"
+
+5. Ensure Java is installed and available in the system PATH.
+6. Open the VS Code terminal in the project directory.
+7. Run the application using:
+
+	".\run.bat"
+
+8. Once the server starts successfully, open the website in your browser:
+
+	"http://localhost:8080"
 
 ## Demo
 [Link to the video, and screenshots]
