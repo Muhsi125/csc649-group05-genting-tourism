@@ -168,3 +168,185 @@ function formatMarkdown(text) {
 
 
 
+
+    function renderMessage(sender, text, sourceQuestion) {
+        var row = document.createElement("div");
+        row.className = "msg-row " + sender;
+
+        var bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+        if (sender === "bot") {
+    bubble.innerHTML = formatMarkdown(text);
+} else {
+    bubble.textContent = text;
+}
+        row.appendChild(bubble);
+
+        if (sender === "bot" && sourceQuestion) {
+            var src = document.createElement("div");
+            src.className = "msg-source";
+            src.textContent = "Source: " + sourceQuestion;
+            row.appendChild(src);
+        }
+
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function renderSuggestionChips(suggestions) {
+        if (!suggestions || !suggestions.length) { return; }
+        var wrap = document.createElement("div");
+        wrap.className = "chips-wrap";
+        for (var i = 0; i < suggestions.length; i++) {
+            (function (qText) {
+                var chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "chip-btn";
+                chip.textContent = qText;
+                chip.addEventListener("click", function () { sendMessage(qText); });
+                wrap.appendChild(chip);
+            })(suggestions[i]);
+        }
+        chatMessages.appendChild(wrap);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+        var row = document.createElement("div");
+        row.className = "msg-row bot";
+        row.id = "typingRow";
+        var bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+        var dots = document.createElement("div");
+        dots.className = "typing-dots";
+        dots.appendChild(document.createElement("span"));
+        dots.appendChild(document.createElement("span"));
+        dots.appendChild(document.createElement("span"));
+        bubble.appendChild(dots);
+        row.appendChild(bubble);
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        var existing = document.getElementById("typingRow");
+        if (existing && existing.parentNode) { existing.parentNode.removeChild(existing); }
+    }
+
+    function initChatView() {
+        if (initialized) { return; }
+        initialized = true;
+
+        var greeting = "Hi! I'm Genting Tourism. Ask me about Genting Highlands: attractions, getting there, food, weather and tips.";
+        renderMessage("bot", greeting, null);
+
+        if (conversation.length > 0) {
+            for (var i = 0; i < conversation.length; i++) {
+                var item = conversation[i];
+                renderMessage(item.sender, item.text, item.source || null);
+            }
+        }
+
+        fetch("/api/suggestions")
+            .then(function (res) {
+                if (!res.ok) { throw new Error("Failed suggestions"); }
+                return res.json();
+            })
+            .then(function (list) {
+                if (conversation.length === 0) { renderSuggestionChips(list); }
+            })
+            .catch(function () {});
+    }
+
+    function setSendingState(sending) {
+        isSending = sending;
+        chatInput.disabled = sending;
+        chatSend.disabled = sending;
+    }
+
+    function sendMessage(rawText) {
+        if (isSending) { return; }
+        var text = (rawText !== undefined && rawText !== null) ? String(rawText) : chatInput.value;
+        var displayText = text.trim();
+
+        if (displayText.length > 0) {
+            renderMessage("user", displayText, null);
+            conversation.push({ sender: "user", text: displayText });
+            saveConversation();
+        }
+
+        chatInput.value = "";
+        setSendingState(true);
+        showTypingIndicator();
+
+        var body = "message=" + encodeURIComponent(text) + "&session_id=" + encodeURIComponent(sessionId);
+
+        fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: body
+        })
+            .then(function (res) {
+                if (!res.ok) { throw new Error("Server error"); }
+                return res.json();
+            })
+            .then(function (data) {
+                removeTypingIndicator();
+                var answer = (data && data.answer) ? data.answer : "Sorry, something went wrong. Please try again shortly.";
+                var sourceQuestion = null;
+                if (data && data.type === "answer" && Array.isArray(data.sources) && data.sources.length > 0) {
+                    sourceQuestion = data.sources[0].question;
+                }
+                renderMessage("bot", answer, sourceQuestion);
+                conversation.push({ sender: "bot", text: answer, source: sourceQuestion });
+                saveConversation();
+            })
+            .catch(function () {
+                removeTypingIndicator();
+                var errText = "Sorry, I can't reach the server right now. Please try again in a moment.";
+                renderMessage("bot", errText, null);
+            })
+            .finally(function () {
+                setSendingState(false);
+                chatInput.focus();
+            });
+    }
+
+    function openChat(optionalQuestion) {
+        if (chatTooltip) { chatTooltip.hidden = true; }
+        chatPanel.hidden = false;
+        chatLauncher.setAttribute("aria-expanded", "true");
+        initChatView();
+        chatInput.focus();
+        if (optionalQuestion && String(optionalQuestion).trim().length > 0) {
+            sendMessage(String(optionalQuestion).trim());
+        }
+    }
+
+    function closeChat() {
+        chatPanel.hidden = true;
+        chatLauncher.setAttribute("aria-expanded", "false");
+    }
+
+    window.openChat = openChat;
+
+    if (chatLauncher) {
+        chatLauncher.addEventListener("click", function () {
+            if (chatPanel.hidden) { openChat(); } else { closeChat(); }
+        });
+    }
+    if (chatClose) { chatClose.addEventListener("click", closeChat); }
+    if (chatForm) {
+        chatForm.addEventListener("submit", function (e) { e.preventDefault(); sendMessage(chatInput.value); });
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            if (lightbox && !lightbox.hidden) { closeLightbox(); return; }
+            if (chatPanel && !chatPanel.hidden) { closeChat(); }
+        } else if (lightbox && !lightbox.hidden) {
+            if (e.key === "ArrowLeft") { showGalleryItem(currentGalleryIndex - 1); }
+            else if (e.key === "ArrowRight") { showGalleryItem(currentGalleryIndex + 1); }
+        }
+    });
+})();
