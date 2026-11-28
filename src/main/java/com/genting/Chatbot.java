@@ -709,17 +709,6 @@ topK = Math.min(topK, pairs.size());
     }
 
 
-        int status = conn.getResponseCode();
-        InputStream is = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
-        if (is == null) {
-            return null;
-        }
-        String responseBody = readStreamToString(is);
-        if (status < 200 || status >= 300) {
-            return null;
-        }
-        return Json.extractFirstTextField(responseBody);
-    }
 
     private static String readStreamToString(InputStream is) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
