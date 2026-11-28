@@ -184,6 +184,7 @@ button { font-family: inherit; cursor: pointer; }
   object-position: center;
   display: block;
 }
+
 .gallery-caption { position: absolute; left: 14px; bottom: 14px; z-index: 3; background: rgba(10,32,33,0.78); color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; }
 
 .cta-band { background: linear-gradient(135deg, #0f3d3e 0%, #134e4a 100%); color: #ffffff; padding: 64px 0; }
