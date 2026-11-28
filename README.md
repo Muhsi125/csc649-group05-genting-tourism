@@ -1,4 +1,4 @@
-# Genting Tourism Guide
+# Genting Highlands Tourism Guide
 An AI tourism guide chatbot that helps visitors discover attractions, food, accomodation, and travel tips for you next Genting Highlands trip
 
 ## Team
@@ -6,7 +6,7 @@ An AI tourism guide chatbot that helps visitors discover attractions, food, acco
 |--------------------------------------|-----------------|-------------------------|
 |  Muhammad Muhsin Bin Faridul Atras   |    Muhsi125     |       Team Leader       |
 |       Imann Shaizmy Bin Zaedy        |  imannshaizmy   |    Domain Specialist    |
-|   Muhammad Arief Zariq Bin Zuraidi   |   Zarique22     |   Front End Developer   |
+|   Muhammad Arief Zariq Bin Zuraidi   |   AriefZariq    |   Front End Developer   |
 |   Wan Mohamad Iqman Bin Wan Sujairi  |    waniqmnn     |   Back End Developer    |
 
 ## Domain and dataset
@@ -15,7 +15,19 @@ The project focuses on **Local Tourism**, specifically Genting Highlands, Pahang
 The dataset was custom-prepared using tourism information from official sources, including Tourism Malaysia, Resorts World Genting and Genting SkyWorlds. It is stored in CSV format with two main columns: Question and Answer, which serve as the chatbot's knowledge base for providing tourism-related information to visitors.
 
 ## Architecture
-[Dataset -> model/API -> retrieval -> user interface. Add a diagram.]
+The chatbot follows a retrieval-based approach integrated with a Generative AI API to provide tourism information.
+
+System workflow:
+1. The user submits a question through the website's chatbot interface.
+2. The backend receives the question and searches the tourism dataset for relevant information.
+3. Relevant dataset information is retrieved and included in the prompt sent to the Gemini API.
+4. Gemini generates a response using the retrieved information and its general knowledge.
+5. The backend returns the generated response to the frontend.
+6. The chatbot displays the response to the user.
+
+Simplified architecture flow:
+
+<img width="3568" height="328" alt="image" src="https://github.com/user-attachments/assets/2da124e8-a576-4ab8-9c37-253e733585b7" />
 
 ## Model
 The project uses *Google Gemini 3.1 Flash-Lite* through the Gemini API to generate conversational responses. Gemini was selected because it provides natural language understanding and response generation, allowing the chatbot to answer tourism-related questions in a conversational manner. The retrieved dataset information is supplied to Gemini as additional context to help provide answers based on the project's tourism knowledge base. The chatbot can also use general knowledge to elaborate on answers when relevant information is not available in the dataset. The chatbot supports English and Bahasa Melayu and is designed to provide concise, user-friendly responses.
