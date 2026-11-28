@@ -1,4 +1,4 @@
-# Genting Tourism Chatbot — Test Cases (CSC649)
+# Genting Tourism Chatbot — Test Cases & RAG Evaluation (CSC649)
 
 | Test ID | Type of Test | User Input | Expected Output | Actual Output | Pass/Fail | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -21,3 +21,13 @@
 | TC17 | Edge | (three spaces) | type = guide | [guide] Oops! Please type a question. Try: 'Where is Genting Highlands located?' | PASS | Whitespace input returns friendly guidance |
 | TC18 | Limitation | There was an accident, I need an ambulance | type = limitation, contains "999" | [limitation] I'm sorry, I can't provide emergency help... call 999... | PASS | Emergency boundary provides 999 hotline |
 | TC19 | Limitation | Is it crowded right now? | type = limitation or answer, contains "can't" | [limitation] I can't see how many visitors are at an attraction right now... | PASS | Live crowd limitation with general weekday tip |
+
+## RAG Evaluation
+
+| Dimension | Question to Ask | How to Check |
+| :--- | :--- | :--- |
+| **Retrieval** | Did `Chatbot.search()` retrieve the exact matching Q&A pair in the top-3 hits? | Inspect top `Hit` returned by `search()` for score `>= 0.4`. |
+| **Correctness** | Does the final reply match the factual answer in `data/genting-highlands-dataset.csv`? | Compare response against the dataset row. |
+| **Faithfulness** | Did the assistant avoid guessing ungrounded prices, times, or availability? | Verify `SYSTEM_PROMPT` Rules 1–2 and check responses. |
+| **Refusal** | Does the assistant refuse off-topic and prompt-injection inputs without calling the LLM? | Test off-topic prompts and check `type = "refusal"` when `score < 0.4`. |
+| **Usefulness** | Are answers clear, concise, and accompanied by a `Source:` citation? | Check `"Source: <matched dataset question>"` under answer bubbles. |
