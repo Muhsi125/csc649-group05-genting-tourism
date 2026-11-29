@@ -84,4 +84,7 @@ Screenshots:
 |   10.  | Limited Tourism Coverage | The chatbot cannot provide comprehensive tourism information for destinations outside Genting Highlands. |
 
 ## GenAI use
-[Which tools you used, and for what]
+Generative AI tools including *Gemini AI*, *Claude*, and *ChatGPT* were used as coding assistants during the development of the Genting Highlands Tourism Guide chatbot to assist with code development, debugging, and implementation of the chatbot functionalities. The generated code and suggestions were reviewed, tested, and edited by the team to ensure they met the project's requirements.
+
+Generative AI Usage Declaration: [GenAI Declaration Form](https://falling-hill-232.linkyhost.page)
+
