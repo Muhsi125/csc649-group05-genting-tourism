@@ -1,5 +1,5 @@
-# Genting Highlands Tourism Guide
-An AI tourism guide chatbot that helps visitors discover attractions, food, accomodation, and travel tips for you next Genting Highlands trip
+# ⛰️ Genting Highlands Tourism Guide
+An AI tourism guide chatbot that helps visitors discover attractions, food, accomodation, and travel tips for you next Genting Highlands trip.
 
 ## Team
 |                 Name                 | GitHub username |          Role           |
@@ -61,7 +61,13 @@ Setup
 	"http://localhost:8080"
 
 ## Demo
-[Link to the video, and screenshots]
+The demonstration showcases the chatbot's ability to answer tourism-related questions, retrieve relevant information from the dataset, and provide AI-generated responses to assist visitors in planning their trips to Genting Highlands.
+
+Website:    https://genting-highlands-ai-tourism-guide-kxky.onrender.com/  
+Demo Video:   https://youtu.be/ghm8zppA4wc?si=XxjbiKL6GKGR6Tex    
+Screenshots:   
+
+<img width="945" height="508" alt="image" src="https://github.com/user-attachments/assets/9723bc48-41a2-4343-8618-6781b45930ad" />    
 
 ## Limitations
 |  No.   | Limitation |          Description           |
